@@ -1,59 +1,10 @@
-// "use client"
-// import { useState } from 'react'
-// import { InputBar } from "./_components/PlaceholdersAndVanishInput"
-
-// export const getGoogleSearchUrl = (query: string) =>
-//   `https://www.google.com/search?igu=1&q=${encodeURIComponent(query)}`
-// export const getDuckDuckGoSearchUrl = (query: string) =>
-//   `https://duckduckgo.com/?q=${encodeURIComponent(query)}`
-// export const getBingSearchUrl = (query: string) =>
-//   `https://www.bing.com/search?q=${encodeURIComponent(query)}`
-
-// export default function Home() {
-//   const [searchQuery, setSearchQuery] = useState('')
-//   const [showResults, setShowResults] = useState(false)
-
-//   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-//     setSearchQuery(e.target.value)
-//   }
-
-//   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-//     e.preventDefault()
-//     if (searchQuery.trim()) {
-//       setShowResults(true)
-//     }
-//   }
-
-//   return (
-//     <main>
-//       <InputBar
-//         onChange={handleChange}
-//         onSubmit={handleSubmit}
-//         value={searchQuery}
-//       />
-//       {showResults && searchQuery && (
-//         <div className="grid grid-cols-2 grid-rows-2 gap-4">
-//           <iframe src={getGoogleSearchUrl(searchQuery)} className="w-full h-full" />
-//           <iframe src={getDuckDuckGoSearchUrl(searchQuery)} className="w-full h-full" />
-//           <iframe src={getBingSearchUrl(searchQuery)} className="w-full h-full" />
-//         </div>
-//       )}
-//     </main>
-//   )
-// }
-
 "use client"
 import { useState, useCallback } from 'react';
 import { InputBar } from "./_components/PlaceholdersAndVanishInput";
 import { Resizable, ResizeCallbackData } from 'react-resizable';
 import 'react-resizable/css/styles.css';
 
-export const getGoogleSearchUrl = (query: string) =>
-  `https://www.google.com/search?igu=1&q=${encodeURIComponent(query)}`;
-export const getDuckDuckGoSearchUrl = (query: string) =>
-  `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
-export const getBingSearchUrl = (query: string) =>
-  `https://www.bing.com/search?q=${encodeURIComponent(query)}`;
+
 
 interface ResizableFrameProps {
   url: string;
@@ -77,6 +28,13 @@ const ResizableFrame: React.FC<ResizableFrameProps> = ({ url, width, height, onR
 };
 
 export default function Home() {
+  const getGoogleSearchUrl = (query: string) =>
+    `https://www.google.com/search?igu=1&q=${encodeURIComponent(query)}`;
+  const getDuckDuckGoSearchUrl = (query: string) =>
+    `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+  const getBingSearchUrl = (query: string) =>
+    `https://www.bing.com/search?q=${encodeURIComponent(query)}`;
+  
   const [searchQuery, setSearchQuery] = useState('');
   const [showResults, setShowResults] = useState(false);
   const [frameSizes, setFrameSizes] = useState({
